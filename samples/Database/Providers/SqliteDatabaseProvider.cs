@@ -1,0 +1,47 @@
+using System.Data.Common;
+using DataTrace.Sample.Configuration;
+using Dapper;
+using Microsoft.Data.Sqlite;
+
+namespace DataTrace.Sample.Database.Providers;
+
+public sealed class SqliteDatabaseProvider : IDatabaseProvider
+{
+    private readonly string _connectionString;
+
+    public SqliteDatabaseProvider(ConnectionStringsOptions connectionStrings)
+    {
+        _connectionString = connectionStrings.Sqlite;
+    }
+
+    public DatabaseProviderKind Kind => DatabaseProviderKind.Sqlite;
+
+    public string SlowQuerySql => """
+        WITH RECURSIVE cnt(x) AS (
+            SELECT 1
+            UNION ALL
+            SELECT x + 1 FROM cnt WHERE x < 5000000
+        )
+        SELECT sum(x) FROM cnt
+        """;
+
+    public DbConnection CreateConnection()
+    {
+        return new SqliteConnection(_connectionString);
+    }
+
+    public async Task InitializeAsync(
+        DbConnection connection,
+        CancellationToken cancellationToken)
+    {
+        await connection.ExecuteAsync(
+            new CommandDefinition(
+                "CREATE TABLE Customers (Id INTEGER PRIMARY KEY, Name TEXT NOT NULL)",
+                cancellationToken: cancellationToken));
+        await connection.ExecuteAsync(
+            new CommandDefinition(
+                "INSERT INTO Customers (Id, Name) VALUES (@Id, @Name)",
+                new { Id = 1, Name = "Ada" },
+                cancellationToken: cancellationToken));
+    }
+}

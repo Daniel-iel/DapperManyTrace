@@ -16,6 +16,13 @@ public sealed class JsonFileQueryMonitorSink : IQueryMonitorSink
         }
 
         _filePath = filePath;
+        var directory = Path.GetDirectoryName(filePath);
+        if (!string.IsNullOrEmpty(directory))
+        {
+            Directory.CreateDirectory(directory);
+        }
+
+        File.WriteAllText(filePath, string.Empty, Encoding.UTF8);
     }
 
     public void Record(QueryExecution execution)

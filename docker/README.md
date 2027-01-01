@@ -29,6 +29,16 @@ docker compose -f docker/docker-compose.yml down -v
 
 All databases initialize the `Customers` table with `Id` and `Name` columns and a test row `(1, Ada)`.
 
+## Report locations
+
+Each execution creates a timestamped folder under the sample project:
+
+```text
+samples/DataTrace/Reports/Executions_YYYY_MM_DD_HHMMSS/
+```
+
+The configured JSON, CSV, Excel, and HTML dashboard files are written inside that folder.
+
 ## Run the sample
 
 From the repository root:

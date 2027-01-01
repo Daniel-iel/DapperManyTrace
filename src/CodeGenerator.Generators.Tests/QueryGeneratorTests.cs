@@ -32,6 +32,9 @@ public sealed class QueryGeneratorTests
             .Where(assembly => !assembly.IsDynamic && !string.IsNullOrEmpty(assembly.Location))
             .Select(assembly => MetadataReference.CreateFromFile(assembly.Location))
             .Cast<MetadataReference>()
+            .Append(MetadataReference.CreateFromFile(
+                typeof(System.Data.IDbConnection).Assembly.Location))
+            .Distinct()
             .ToArray();
         var compilation = CSharpCompilation.Create(
             assemblyName: "Dapper",
@@ -65,6 +68,9 @@ public sealed class QueryGeneratorTests
             .Where(assembly => !assembly.IsDynamic && !string.IsNullOrEmpty(assembly.Location))
             .Select(assembly => MetadataReference.CreateFromFile(assembly.Location))
             .Cast<MetadataReference>()
+            .Append(MetadataReference.CreateFromFile(
+                typeof(System.Data.IDbConnection).Assembly.Location))
+            .Distinct()
             .ToArray();
         var compilation = CSharpCompilation.Create(
             assemblyName: "Test",

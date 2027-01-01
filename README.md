@@ -4,12 +4,12 @@
 
 <div align="center">
 
-[![Documentation](https://github.com/Daniel-iel/DataTrace/actions/workflows/deploy-docs.yml/badge.svg)](https://daniel-iel.github.io/DataTrace/)
+[![Documentation](https://github.com/Daniel-iel/DapperManyTrace/actions/workflows/deploy-docs.yml/badge.svg)](https://daniel-iel.github.io/DapperManyTrace/)
 [![NuGet](https://img.shields.io/nuget/v/DapperMany.Trace)](https://www.nuget.org/packages/DapperMany.Trace/)
 [![Downloads](https://img.shields.io/nuget/dt/DapperMany.Trace)](https://www.nuget.org/packages/DapperMany.Trace/)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-[Documentation](https://daniel-iel.github.io/DataTrace/) | [Getting Started](https://daniel-iel.github.io/DataTrace/pt-BR/quickstart/) | [API Reference](https://daniel-iel.github.io/DataTrace/pt-BR/api/)
+[Documentation](https://daniel-iel.github.io/DapperManyTrace/) | [Getting Started](https://daniel-iel.github.io/DapperManyTrace/pt-BR/quickstart/) | [API Reference](https://daniel-iel.github.io/DapperManyTrace/pt-BR/api/)
 
 </div>
 
@@ -210,7 +210,7 @@ npm run build
 
 ## Documentation
 
-- [Documentation site](https://daniel-iel.github.io/DataTrace/)
+- [Documentation site](https://daniel-iel.github.io/DapperManyTrace/)
 - [Documentation project](docs/README.md)
 - [Docker environment](docker/README.md)
 - [Project specification](specs/spec.md)

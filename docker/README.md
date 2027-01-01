@@ -34,7 +34,7 @@ All databases initialize the `Customers` table with `Id` and `Name` columns and 
 Each sample run creates a timestamped folder under the sample project:
 
 ```text
-samples/DataTrace/Reports/Executions_YYYY_MM_DD_HHMMSS/
+samples/DapperManyTrace/Reports/Executions_YYYY_MM_DD_HHMMSS/
 ```
 
 The configured JSON, CSV, Excel, and HTML dashboard files are written inside that folder.

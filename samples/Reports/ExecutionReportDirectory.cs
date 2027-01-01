@@ -15,7 +15,7 @@ public sealed class ExecutionReportDirectory
     {
         var projectRoot = FindExecutingProjectRoot();
         var folderName = "Executions_" + _startedAt.ToString("yyyy_MM_dd_HHmmss");
-        Path = System.IO.Path.Combine(projectRoot, "DataTrace", "Reports", folderName);
+        Path = System.IO.Path.Combine(projectRoot, "DapperManyTrace", "Reports", folderName);
         Directory.CreateDirectory(Path);
     }
 

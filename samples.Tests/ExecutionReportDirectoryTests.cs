@@ -24,7 +24,7 @@ public sealed class ExecutionReportDirectoryTests
             "Executions_2027_01_01_093125",
             directory.Path);
         Assert.Contains(
-            $"{System.IO.Path.DirectorySeparatorChar}DataTrace{System.IO.Path.DirectorySeparatorChar}Reports",
+            $"{System.IO.Path.DirectorySeparatorChar}DapperManyTrace{System.IO.Path.DirectorySeparatorChar}Reports",
             directory.Path);
     }
 }

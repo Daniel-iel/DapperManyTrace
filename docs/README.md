@@ -31,5 +31,5 @@ provider examples and localized routes remain present.
 
 ## GitHub Pages
 
-The Next.js configuration uses `/DataTrace` as the base path. Deploy the contents
+The Next.js configuration uses `/DapperManyTrace` as the base path. Deploy the contents
 of `out/` through GitHub Pages or a GitHub Actions workflow.

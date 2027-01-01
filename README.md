@@ -5,6 +5,7 @@
 <div align="center">
 
 [![Documentation](https://github.com/Daniel-iel/DapperManyTrace/actions/workflows/deploy-docs.yml/badge.svg)](https://daniel-iel.github.io/DapperManyTrace/)
+[![CI](https://github.com/Daniel-iel/DapperManyTrace/actions/workflows/ci.yml/badge.svg)](https://github.com/Daniel-iel/DapperManyTrace/actions/workflows/ci.yml)
 [![NuGet](https://img.shields.io/nuget/v/DapperMany.Trace)](https://www.nuget.org/packages/DapperMany.Trace/)
 [![Downloads](https://img.shields.io/nuget/dt/DapperMany.Trace)](https://www.nuget.org/packages/DapperMany.Trace/)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -218,5 +219,24 @@ npm run build
 ## Contributing and License
 
 Contributions are welcome. Create a branch, make the change, run the relevant tests and open a pull request.
+
+## Releases
+
+Create a NuGet release by pushing a semantic version tag:
+
+```powershell
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+The NuGet workflow builds and tests the solution, verifies the package version and publishes
+`DapperMany.Trace` to NuGet. Configure the `NUGET_API_KEY` repository secret before publishing.
+
+Create a documentation release with a `doc*` tag:
+
+```powershell
+git tag doc1
+git push origin doc1
+```
 
 This repository is licensed under the [MIT License](LICENSE).

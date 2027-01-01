@@ -1,0 +1,110 @@
+name: Publish NuGet Package
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nuget-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.extract.outputs.version }}
+    steps:
+      - name: Extract version from tag
+        id: extract
+        env:
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          if [[ -z "$VERSION" || "$VERSION" == "$GITHUB_REF_NAME" ]]; then
+            echo "Invalid NuGet tag: $GITHUB_REF_NAME"
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+  build-and-test:
+    runs-on: ubuntu-latest
+    needs: validate
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Restore
+        run: dotnet restore src/DapperMany.Trace.sln
+
+      - name: Build
+        run: dotnet build src/DapperMany.Trace.sln --no-restore --configuration Release
+
+      - name: Test
+        run: dotnet test src/DapperMany.Trace.sln --no-build --no-restore --configuration Release --verbosity normal
+
+  publish:
+    runs-on: ubuntu-latest
+    needs: [validate, build-and-test]
+    env:
+      NUGET_SOURCE: https://api.nuget.org/v3/index.json
+      PACKAGE_VERSION: ${{ needs.validate.outputs.version }}
+      PACKAGE_ID: DapperMany.Trace
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Restore
+        run: dotnet restore src/DapperMany.Trace.sln
+
+      - name: Check if package version exists
+        env:
+          PACKAGE_LOWER: dappermany.trace
+        run: |
+          RESPONSE_CODE=$(curl -s -o /tmp/response.json -w "%{http_code}" \
+            "https://api.nuget.org/v3-flatcontainer/${PACKAGE_LOWER}/${PACKAGE_VERSION}/index.json")
+          if [ "$RESPONSE_CODE" = "200" ]; then
+            echo "${PACKAGE_ID} $PACKAGE_VERSION already exists on NuGet"
+            exit 1
+          fi
+          echo "${PACKAGE_ID} $PACKAGE_VERSION is ready to publish"
+
+      - name: Pack
+        run: |
+          dotnet pack src/DapperMany.Trace/DapperMany.Trace.csproj \
+            --configuration Release \
+            -p:PackageVersion="$PACKAGE_VERSION" \
+            --output ./nupkgs
+
+      - name: Verify package version
+        run: |
+          test -f "./nupkgs/${PACKAGE_ID}.${PACKAGE_VERSION}.nupkg"
+          ls -l ./nupkgs
+
+      - name: Upload package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.PACKAGE_ID }}-${{ env.PACKAGE_VERSION }}
+          path: ./nupkgs/*.nupkg
+
+      - name: Publish
+        env:
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+        run: |
+          dotnet nuget push "./nupkgs/${PACKAGE_ID}.${PACKAGE_VERSION}.nupkg" \
+            --source "$NUGET_SOURCE" \
+            --api-key "$NUGET_API_KEY" \
+            --skip-duplicate

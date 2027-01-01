@@ -38,6 +38,15 @@ public sealed class QueryMetricsTests
     }
 
     [Fact]
+    public void NormalizeSql_MasksLiteralsNumbersAndWhitespace()
+    {
+        var normalized = QueryMetricsAggregator.NormalizeSql(
+            "SELECT   * FROM User WHERE Name = 'O''Brien' AND Id = 1234");
+
+        Assert.Equal("SELECT * FROM User WHERE Name = ? AND Id = ?", normalized);
+    }
+
+    [Fact]
     public async Task ParallelRecording_RemainsThreadSafe()
     {
         var aggregator = new QueryMetricsAggregator(TimeSpan.FromMilliseconds(500));

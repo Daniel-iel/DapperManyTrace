@@ -4,6 +4,14 @@ namespace DapperMany.Trace;
 
 public sealed class QueryMetricsAggregator
 {
+    private static readonly Regex LiteralOrNumberRegex = new(
+        @"'(?:''|[^'])*'|\b\d+(?:\.\d+)?\b",
+        RegexOptions.CultureInvariant);
+
+    private static readonly Regex WhitespaceRegex = new(
+        @"\s+",
+        RegexOptions.CultureInvariant);
+
     private readonly object _sync = new();
     private readonly TimeSpan _slowQueryThreshold;
     private readonly Dictionary<MetricKey, Aggregate> _aggregates = new();
@@ -61,9 +69,8 @@ public sealed class QueryMetricsAggregator
             return "";
         }
 
-        var normalized = Regex.Replace(sql, @"'(?:''|[^'])*'", "?", RegexOptions.CultureInvariant);
-        normalized = Regex.Replace(normalized, @"\b\d+(?:\.\d+)?\b", "?", RegexOptions.CultureInvariant);
-        return Regex.Replace(normalized, @"\s+", " ", RegexOptions.CultureInvariant).Trim();
+        var normalized = LiteralOrNumberRegex.Replace(sql, "?");
+        return WhitespaceRegex.Replace(normalized, " ").Trim();
     }
 
     private readonly record struct MetricKey(

@@ -1,15 +1,15 @@
-using CodeGenerator.QueryMonitor;
-using DataTrace.Sample.Configuration;
-using DataTrace.Sample.Database;
-using DataTrace.Sample.Database.Providers;
-using DataTrace.Sample.Models;
-using DataTrace.Sample.Output;
-using DataTrace.Sample.Repositories;
-using DataTrace.Sample.Reports;
-using DataTrace.Sample.Scenarios;
+using DapperMany.Trace;
+using DapperMany.Trace.Sample.Configuration;
+using DapperMany.Trace.Sample.Database;
+using DapperMany.Trace.Sample.Database.Providers;
+using DapperMany.Trace.Sample.Models;
+using DapperMany.Trace.Sample.Output;
+using DapperMany.Trace.Sample.Repositories;
+using DapperMany.Trace.Sample.Reports;
+using DapperMany.Trace.Sample.Scenarios;
 using Microsoft.Extensions.Configuration;
 
-namespace DataTrace.Sample;
+namespace DapperMany.Trace.Sample;
 
 public sealed class SampleCompositionRoot
 {

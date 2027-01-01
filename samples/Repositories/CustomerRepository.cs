@@ -1,8 +1,8 @@
 using System.Data;
 using Dapper;
-using DataTrace.Sample.Models;
+using DapperMany.Trace.Sample.Models;
 
-namespace DataTrace.Sample.Repositories;
+namespace DapperMany.Trace.Sample.Repositories;
 
 public sealed class CustomerRepository : ICustomerRepository
 {

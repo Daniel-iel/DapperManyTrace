@@ -1,9 +1,9 @@
 using System.Data.Common;
-using DataTrace.Sample.Configuration;
+using DapperMany.Trace.Sample.Configuration;
 using Dapper;
 using MySqlConnector;
 
-namespace DataTrace.Sample.Database.Providers;
+namespace DapperMany.Trace.Sample.Database.Providers;
 
 public sealed class MySqlDatabaseProvider : IDatabaseProvider
 {

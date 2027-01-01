@@ -1,6 +1,6 @@
-using DataTrace.Sample.Configuration;
+using DapperMany.Trace.Sample.Configuration;
 
-namespace DataTrace.Sample.Database;
+namespace DapperMany.Trace.Sample.Database;
 
 public sealed class DatabaseProviderFactory
 {

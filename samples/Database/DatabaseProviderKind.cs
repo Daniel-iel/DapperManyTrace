@@ -1,4 +1,4 @@
-namespace DataTrace.Sample.Database;
+namespace DapperMany.Trace.Sample.Database;
 
 public enum DatabaseProviderKind
 {

@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -21,7 +21,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\src\CodeGenerator.QueryMonitor\CodeGenerator.QueryMonitor.csproj" />
+    <ProjectReference Include="..\src\DapperMany.Trace\DapperMany.Trace.csproj" />
   </ItemGroup>
 
   <ItemGroup>

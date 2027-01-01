@@ -1,8 +1,8 @@
-using CodeGenerator.QueryMonitor;
-using DataTrace.Sample.Output;
-using DataTrace.Sample.Reports;
+using DapperMany.Trace;
+using DapperMany.Trace.Sample.Output;
+using DapperMany.Trace.Sample.Reports;
 
-namespace DataTrace.Sample.Tests;
+namespace DapperMany.Trace.Sample.Tests;
 
 public sealed class CompositeAndSinkFactoryTests
 {

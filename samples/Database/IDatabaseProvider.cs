@@ -1,6 +1,6 @@
 using System.Data.Common;
 
-namespace DataTrace.Sample.Database;
+namespace DapperMany.Trace.Sample.Database;
 
 public interface IDatabaseProvider
 {

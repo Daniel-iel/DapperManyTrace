@@ -1,6 +1,6 @@
-using DataTrace.Sample.Models;
+using DapperMany.Trace.Sample.Models;
 
-namespace DataTrace.Sample.Repositories;
+namespace DapperMany.Trace.Sample.Repositories;
 
 public interface ICustomerRepository
 {

@@ -1,8 +1,8 @@
-# Especificacao: CodeGenerator Dapper Query Monitor
+# Especificacao: DapperMany.Trace Dapper Query Monitor
 
 ## 1. Resumo
 
-Esta especificacao define o modulo de monitoramento de queries Dapper do CodeGenerator.
+Esta especificacao define o modulo de monitoramento de queries Dapper do DapperMany.Trace.
 O objetivo e medir automaticamente operacoes de banco executadas por repositorios C#, sem exigir instrumentacao manual em cada chamada.
 
 A solucao sera composta por:
@@ -85,17 +85,17 @@ Nesta versao:
 ## 5. Estrutura dos projetos
 
 ```text
-CodeGenerator/
+DapperMany.Trace/
 ├── src/
-│   ├── CodeGenerator.QueryMonitor/
-│   ├── CodeGenerator.Generators/
-│   ├── CodeGenerator.Analyzers/
-│   └── CodeGenerator.Tests/
+│   ├── DapperMany.Trace/
+│   ├── DapperMany.Trace.Generators/
+│   ├── DapperMany.Trace.Analyzers/
+│   └── DapperMany.Trace.Tests/
 └── samples/
     └── DapperSample/
 ```
 
-### 5.1 CodeGenerator.QueryMonitor
+### 5.1 DapperMany.Trace
 
 Responsavel pelo runtime:
 
@@ -107,7 +107,7 @@ Responsavel pelo runtime:
 - `ConsoleQueryMonitorSink`
 - `QueryMetrics`
 
-### 5.2 CodeGenerator.Generators
+### 5.2 DapperMany.Trace.Generators
 
 Responsavel pelo Source Generator:
 
@@ -116,7 +116,7 @@ Responsavel pelo Source Generator:
 - gerar o catalogo de operacoes reconhecidas;
 - nunca reescrever metodos existentes.
 
-### 5.3 CodeGenerator.Analyzers
+### 5.3 DapperMany.Trace.Analyzers
 
 Responsavel pelo Analyzer e Code Fix:
 
@@ -125,7 +125,7 @@ Responsavel pelo Analyzer e Code Fix:
 - aplicar transformacoes validadas semanticamente;
 - evitar instrumentacao duplicada.
 
-### 5.4 CodeGenerator.Tests
+### 5.4 DapperMany.Trace.Tests
 
 Deve cobrir runtime, gerador, analyzer e code fix com testes unitarios e de integracao.
 
@@ -406,7 +406,7 @@ Ele deve:
 Exemplo simplificado de catalogo:
 
 ```csharp
-namespace CodeGenerator.Generated;
+namespace DapperMany.Trace.Generated;
 
 internal static class QueryMonitorCatalog
 {
@@ -493,7 +493,7 @@ Configuracao futura por `appsettings.json`:
 
 ```json
 {
-  "CodeGenerator": {
+  "DapperMany.Trace": {
     "QueryMonitor": {
       "Enabled": true,
       "CaptureSql": true,

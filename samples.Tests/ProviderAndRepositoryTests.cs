@@ -1,15 +1,15 @@
 using Dapper;
-using DataTrace.Sample.Configuration;
-using DataTrace.Sample.Database;
-using DataTrace.Sample.Database.Providers;
-using DataTrace.Sample.Models;
-using DataTrace.Sample.Repositories;
+using DapperMany.Trace.Sample.Configuration;
+using DapperMany.Trace.Sample.Database;
+using DapperMany.Trace.Sample.Database.Providers;
+using DapperMany.Trace.Sample.Models;
+using DapperMany.Trace.Sample.Repositories;
 using Microsoft.Data.SqlClient;
 using Microsoft.Data.Sqlite;
 using MySqlConnector;
 using Npgsql;
 
-namespace DataTrace.Sample.Tests;
+namespace DapperMany.Trace.Sample.Tests;
 
 public sealed class ProviderAndRepositoryTests
 {

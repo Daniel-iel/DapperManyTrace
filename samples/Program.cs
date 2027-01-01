@@ -1,4 +1,4 @@
-using DataTrace.Sample;
+using DapperMany.Trace.Sample;
 using Microsoft.Extensions.Configuration;
 
 var configuration = new ConfigurationBuilder()

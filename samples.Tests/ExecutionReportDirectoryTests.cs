@@ -1,6 +1,6 @@
-using DataTrace.Sample.Reports;
+using DapperMany.Trace.Sample.Reports;
 
-namespace DataTrace.Sample.Tests;
+namespace DapperMany.Trace.Sample.Tests;
 
 public sealed class ExecutionReportDirectoryTests
 {

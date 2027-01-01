@@ -1,6 +1,6 @@
-using CodeGenerator.QueryMonitor;
+using DapperMany.Trace;
 
-namespace DataTrace.Sample.Output;
+namespace DapperMany.Trace.Sample.Output;
 
 public sealed class CompositeQueryMonitorSink : IQueryMonitorSink
 {

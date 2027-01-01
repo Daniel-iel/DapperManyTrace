@@ -1,8 +1,8 @@
-using CodeGenerator.QueryMonitor;
-using CodeGenerator.QueryMonitor.Sinks;
-using DataTrace.Sample.Reports;
+using DapperMany.Trace;
+using DapperMany.Trace.Sinks;
+using DapperMany.Trace.Sample.Reports;
 
-namespace DataTrace.Sample.Output;
+namespace DapperMany.Trace.Sample.Output;
 
 public sealed class QueryMonitorSinkFactory
 {

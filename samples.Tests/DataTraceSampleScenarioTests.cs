@@ -1,8 +1,8 @@
-using DataTrace.Sample.Models;
-using DataTrace.Sample.Repositories;
-using DataTrace.Sample.Scenarios;
+using DapperMany.Trace.Sample.Models;
+using DapperMany.Trace.Sample.Repositories;
+using DapperMany.Trace.Sample.Scenarios;
 
-namespace DataTrace.Sample.Tests;
+namespace DapperMany.Trace.Sample.Tests;
 
 public sealed class DataTraceSampleScenarioTests
 {

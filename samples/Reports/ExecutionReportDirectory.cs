@@ -1,4 +1,4 @@
-namespace DataTrace.Sample.Reports;
+namespace DapperMany.Trace.Sample.Reports;
 
 public sealed class ExecutionReportDirectory
 {

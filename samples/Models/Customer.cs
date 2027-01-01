@@ -1,4 +1,4 @@
-namespace DataTrace.Sample.Models;
+namespace DapperMany.Trace.Sample.Models;
 
 public sealed class Customer
 {

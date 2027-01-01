@@ -1,4 +1,4 @@
-namespace DataTrace.Sample.Configuration;
+namespace DapperMany.Trace.Sample.Configuration;
 
 public sealed class UnsupportedDatabaseProviderException : ArgumentException
 {

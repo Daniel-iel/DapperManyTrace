@@ -1,8 +1,8 @@
 using System.Data.Common;
-using DataTrace.Sample.Configuration;
+using DapperMany.Trace.Sample.Configuration;
 using Npgsql;
 
-namespace DataTrace.Sample.Database.Providers;
+namespace DapperMany.Trace.Sample.Database.Providers;
 
 public sealed class PostgresDatabaseProvider : IDatabaseProvider
 {

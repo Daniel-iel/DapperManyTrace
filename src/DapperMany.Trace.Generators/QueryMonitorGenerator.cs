@@ -6,6 +6,9 @@ using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace DapperMany.Trace.Generators;
 
+/// <summary>
+/// Generates metadata catalogs for Dapper operations recognized by the DataTrace solution.
+/// </summary>
 [Generator]
 public sealed class QueryMonitorGenerator : IIncrementalGenerator
 {
@@ -19,6 +22,7 @@ public sealed class QueryMonitorGenerator : IIncrementalGenerator
             "Execute", "ExecuteAsync",
             "ExecuteScalar", "ExecuteScalarAsync");
 
+    /// <inheritdoc/>
     public void Initialize(IncrementalGeneratorInitializationContext context)
     {
         var calls = context.SyntaxProvider.CreateSyntaxProvider(

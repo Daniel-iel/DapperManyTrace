@@ -28,7 +28,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\samples\DapperMany.Trace.Samples.csproj" />
+    <ProjectReference Include="..\samples\DapperMany.Trace.Samples\DapperMany.Trace.Samples.csproj" />
   </ItemGroup>
 
 </Project>

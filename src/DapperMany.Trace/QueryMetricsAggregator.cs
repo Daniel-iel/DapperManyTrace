@@ -2,6 +2,9 @@ using System.Text.RegularExpressions;
 
 namespace DapperMany.Trace;
 
+/// <summary>
+/// Aggregates query executions into normalized performance metrics.
+/// </summary>
 public sealed class QueryMetricsAggregator
 {
     private static readonly Regex LiteralOrNumberRegex = new(
@@ -16,11 +19,19 @@ public sealed class QueryMetricsAggregator
     private readonly TimeSpan _slowQueryThreshold;
     private readonly Dictionary<MetricKey, Aggregate> _aggregates = new();
 
+    /// <summary>
+    /// Initializes a query metrics aggregator.
+    /// </summary>
+    /// <param name="slowQueryThreshold">The duration used to classify slow executions.</param>
     public QueryMetricsAggregator(TimeSpan slowQueryThreshold)
     {
         _slowQueryThreshold = slowQueryThreshold;
     }
 
+    /// <summary>
+    /// Records a completed query execution.
+    /// </summary>
+    /// <param name="execution">The execution to aggregate.</param>
     public void Record(QueryExecution execution)
     {
         var normalizedSql = NormalizeSql(execution.Sql);
@@ -48,6 +59,10 @@ public sealed class QueryMetricsAggregator
         }
     }
 
+    /// <summary>
+    /// Creates a thread-safe snapshot of the current query metrics.
+    /// </summary>
+    /// <returns>The aggregated metrics as an immutable read-only collection.</returns>
     public IReadOnlyList<QueryMetrics> Snapshot()
     {
         lock (_sync)
@@ -62,6 +77,11 @@ public sealed class QueryMetricsAggregator
         }
     }
 
+    /// <summary>
+    /// Normalizes SQL text by replacing literals and numbers and collapsing whitespace.
+    /// </summary>
+    /// <param name="sql">The SQL text to normalize.</param>
+    /// <returns>The normalized SQL text, or an empty string for blank input.</returns>
     public static string NormalizeSql(string sql)
     {
         if (string.IsNullOrWhiteSpace(sql))

@@ -8,7 +8,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DapperMany.Trace.Analyzers"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DapperMany.Trace.Generators", "DapperMany.Trace.Generators\DapperMany.Trace.Generators.csproj", "{F53691F1-8914-499C-A31B-D8B75EE829C4}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DapperMany.Trace.Samples", "..\samples\DapperMany.Trace.Samples.csproj", "{58722C18-DDA4-437C-B782-4D98178A0131}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DapperMany.Trace.Samples", "..\samples\DapperMany.Trace.Samples\DapperMany.Trace.Samples.csproj", "{58722C18-DDA4-437C-B782-4D98178A0131}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DapperMany.Trace.Tests", "DapperMany.Trace.Tests\DapperMany.Trace.Tests.csproj", "{AD8513C6-B810-49FA-B0D3-B0D66F903038}"
 EndProject
@@ -16,7 +16,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DapperMany.Trace.Analyzers.
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DapperMany.Trace.Generators.Tests", "DapperMany.Trace.Generators.Tests\DapperMany.Trace.Generators.Tests.csproj", "{859298B4-33B3-4CE9-8BB2-FD02E526226F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DapperMany.Trace.Samples.Tests", "..\samples.Tests\DapperMany.Trace.Samples.Tests.csproj", "{356095F9-9295-413D-8D5D-FF49DA90F6C9}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DapperMany.Trace.Samples.Tests", "..\samples\DapperMany.Trace.Samples.Tests\DapperMany.Trace.Samples.Tests.csproj", "{356095F9-9295-413D-8D5D-FF49DA90F6C9}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Samples", "Samples", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
 EndProject

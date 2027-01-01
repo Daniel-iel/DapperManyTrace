@@ -5,6 +5,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
 
   <ItemGroup>
@@ -21,7 +22,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\src\DapperMany.Trace\DapperMany.Trace.csproj" />
+    <ProjectReference Include="..\..\src\DapperMany.Trace\DapperMany.Trace.csproj" />
   </ItemGroup>
 
   <ItemGroup>

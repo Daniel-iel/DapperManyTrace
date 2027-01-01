@@ -2,11 +2,19 @@ using System.Text;
 
 namespace DapperMany.Trace.Sinks;
 
+/// <summary>
+/// Appends query executions to an HTML table that can be opened in spreadsheet applications.
+/// </summary>
 public sealed class ExcelHtmlQueryMonitorSink : IQueryMonitorSink
 {
     private readonly object _sync = new();
     private readonly string _filePath;
 
+    /// <summary>
+    /// Initializes an Excel-compatible HTML file sink.
+    /// </summary>
+    /// <param name="filePath">The destination HTML file path.</param>
+    /// <exception cref="ArgumentException">The file path is null or blank.</exception>
     public ExcelHtmlQueryMonitorSink(string filePath)
     {
         if (string.IsNullOrWhiteSpace(filePath))
@@ -17,6 +25,7 @@ public sealed class ExcelHtmlQueryMonitorSink : IQueryMonitorSink
         _filePath = filePath;
     }
 
+    /// <inheritdoc/>
     public void Record(QueryExecution execution)
     {
         lock (_sync)
@@ -41,6 +50,9 @@ public sealed class ExcelHtmlQueryMonitorSink : IQueryMonitorSink
         }
     }
 
+    /// <summary>Escapes HTML-sensitive characters in a table value.</summary>
+    /// <param name="value">The value to escape.</param>
+    /// <returns>The HTML-escaped value.</returns>
     private static string Escape(string? value)
     {
         return (value ?? "")

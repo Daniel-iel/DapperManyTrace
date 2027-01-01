@@ -2,11 +2,19 @@ using System.Text;
 
 namespace DapperMany.Trace.Sinks;
 
+/// <summary>
+/// Appends query executions to a CSV file.
+/// </summary>
 public sealed class CsvFileQueryMonitorSink : IQueryMonitorSink
 {
     private readonly object _sync = new();
     private readonly string _filePath;
 
+    /// <summary>
+    /// Initializes a CSV file sink.
+    /// </summary>
+    /// <param name="filePath">The destination CSV file path.</param>
+    /// <exception cref="ArgumentException">The file path is null or blank.</exception>
     public CsvFileQueryMonitorSink(string filePath)
     {
         if (string.IsNullOrWhiteSpace(filePath))
@@ -17,6 +25,7 @@ public sealed class CsvFileQueryMonitorSink : IQueryMonitorSink
         _filePath = filePath;
     }
 
+    /// <inheritdoc/>
     public void Record(QueryExecution execution)
     {
         var line = string.Join(",",
@@ -42,6 +51,9 @@ public sealed class CsvFileQueryMonitorSink : IQueryMonitorSink
         }
     }
 
+    /// <summary>Escapes a CSV value and protects embedded quotes.</summary>
+    /// <param name="value">The value to escape.</param>
+    /// <returns>The value enclosed in CSV quotes with embedded quotes doubled.</returns>
     private static string Escape(string? value)
     {
         var escaped = (value ?? "").Replace("\"", "\"\"");

@@ -5,12 +5,19 @@ using System.Runtime.CompilerServices;
 
 namespace DapperMany.Trace;
 
+/// <summary>
+/// Provides global query-monitor configuration and manual or automatic execution tracking.
+/// </summary>
 public static class QueryMonitor
 {
     private static readonly object SyncRoot = new();
     private static QueryMonitorOptions _options = new();
     private static IQueryMonitorSink? _sink;
 
+    /// <summary>
+    /// Gets or sets the active query-monitor options.
+    /// </summary>
+    /// <exception cref="ArgumentNullException">A null options value is assigned.</exception>
     public static QueryMonitorOptions Options
     {
         get
@@ -30,6 +37,9 @@ public static class QueryMonitor
         }
     }
 
+    /// <summary>
+    /// Gets or sets the sink that receives completed query executions.
+    /// </summary>
     public static IQueryMonitorSink? Sink
     {
         get
@@ -48,6 +58,21 @@ public static class QueryMonitor
         }
     }
 
+    /// <summary>
+    /// Executes an operation synchronously and records its query execution.
+    /// </summary>
+    /// <typeparam name="T">The operation result type.</typeparam>
+    /// <param name="connection">The database connection associated with the operation.</param>
+    /// <param name="sql">The SQL text associated with the operation.</param>
+    /// <param name="operation">The operation name.</param>
+    /// <param name="execution">The synchronous operation to execute.</param>
+    /// <param name="parameters">Optional parameters to capture.</param>
+    /// <param name="methodName">The calling method name supplied by the compiler.</param>
+    /// <param name="classPath">The calling file path supplied by the compiler.</param>
+    /// <returns>The operation result.</returns>
+    /// <exception cref="ArgumentNullException">
+    /// <paramref name="connection"/> or <paramref name="execution"/> is <see langword="null"/>.
+    /// </exception>
     public static T Track<T>(
         IDbConnection connection,
         string sql,
@@ -94,6 +119,21 @@ public static class QueryMonitor
         return result;
     }
 
+    /// <summary>
+    /// Executes an operation asynchronously and records its query execution.
+    /// </summary>
+    /// <typeparam name="T">The operation result type.</typeparam>
+    /// <param name="connection">The database connection associated with the operation.</param>
+    /// <param name="sql">The SQL text associated with the operation.</param>
+    /// <param name="operation">The operation name.</param>
+    /// <param name="execution">The asynchronous operation to execute.</param>
+    /// <param name="parameters">Optional parameters to capture.</param>
+    /// <param name="methodName">The calling method name supplied by the compiler.</param>
+    /// <param name="classPath">The calling file path supplied by the compiler.</param>
+    /// <returns>A task containing the operation result.</returns>
+    /// <exception cref="ArgumentNullException">
+    /// <paramref name="connection"/> or <paramref name="execution"/> is <see langword="null"/>.
+    /// </exception>
     public static async Task<T> TrackAsync<T>(
         IDbConnection connection,
         string sql,
@@ -140,6 +180,16 @@ public static class QueryMonitor
         return result;
     }
 
+    /// <summary>
+    /// Records an execution detected through the ADO.NET wrapper classes.
+    /// </summary>
+    /// <param name="sql">The SQL text associated with the operation.</param>
+    /// <param name="operation">The database operation name.</param>
+    /// <param name="duration">The elapsed execution duration.</param>
+    /// <param name="success">Whether execution completed successfully.</param>
+    /// <param name="exception">The exception type name, if execution failed.</param>
+    /// <param name="recordsAffected">The number of affected records, if available.</param>
+    /// <param name="recordsRead">The number of read records, if available.</param>
     internal static void RecordAutomatic(
         string sql,
         string operation,
@@ -179,6 +229,10 @@ public static class QueryMonitor
         }
     }
 
+    /// <summary>
+    /// Searches the call stack for the first application method outside known framework and library frames.
+    /// </summary>
+    /// <returns>The inferred class and method names.</returns>
     private static (string className, string methodName) GetAutomaticCaller()
     {
         var trace = new StackTrace(fNeedFileInfo: false);
@@ -228,6 +282,18 @@ public static class QueryMonitor
         return ("Unknown", "Unknown");
     }
 
+    /// <summary>Creates and records a query execution using the supplied capture settings.</summary>
+    /// <param name="options">The active monitoring options.</param>
+    /// <param name="sink">The destination sink.</param>
+    /// <param name="methodName">The caller method name.</param>
+    /// <param name="classPath">The caller file path.</param>
+    /// <param name="operation">The database operation name.</param>
+    /// <param name="sql">The SQL text.</param>
+    /// <param name="parameters">The optional parameter object.</param>
+    /// <param name="startedAt">The execution start timestamp.</param>
+    /// <param name="duration">The execution duration.</param>
+    /// <param name="success">Whether execution succeeded.</param>
+    /// <param name="exception">The exception type name, if any.</param>
     private static void Record(
         QueryMonitorOptions options,
         IQueryMonitorSink sink,
@@ -262,6 +328,9 @@ public static class QueryMonitor
         }
     }
 
+    /// <summary>Converts a Stopwatch timestamp delta into elapsed time.</summary>
+    /// <param name="startedTimestamp">The timestamp captured before execution.</param>
+    /// <returns>The elapsed time.</returns>
     private static TimeSpan GetElapsedTime(long startedTimestamp)
     {
         var elapsedTicks = Stopwatch.GetTimestamp() - startedTimestamp;
@@ -269,6 +338,9 @@ public static class QueryMonitor
         return TimeSpan.FromMilliseconds(elapsedMilliseconds);
     }
 
+    /// <summary>Extracts a class name from a caller file path.</summary>
+    /// <param name="classPath">The caller source file path.</param>
+    /// <returns>The file name without extension, or <c>Unknown</c> when unavailable.</returns>
     private static string GetClassName(string classPath)
     {
         if (string.IsNullOrWhiteSpace(classPath))
@@ -280,6 +352,9 @@ public static class QueryMonitor
         return string.IsNullOrEmpty(fileName) ? "Unknown" : fileName;
     }
 
+    /// <summary>Serializes parameters for capture when JSON serialization succeeds.</summary>
+    /// <param name="parameters">The parameter object to serialize.</param>
+    /// <returns>A JSON string, or <see langword="null"/> when serialization is not possible.</returns>
     private static string? CaptureParameters(object? parameters)
     {
         if (parameters is null)

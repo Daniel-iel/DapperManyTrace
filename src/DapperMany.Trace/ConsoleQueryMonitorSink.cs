@@ -1,7 +1,11 @@
 namespace DapperMany.Trace;
 
+/// <summary>
+/// Writes query execution summaries to the console.
+/// </summary>
 public sealed class ConsoleQueryMonitorSink : IQueryMonitorSink
 {
+    /// <inheritdoc/>
     public void Record(QueryExecution execution)
     {
         var threshold = QueryMonitor.Options.SlowQueryThreshold;

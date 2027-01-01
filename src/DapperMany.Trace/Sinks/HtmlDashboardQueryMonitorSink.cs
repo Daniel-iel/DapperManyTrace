@@ -3,12 +3,20 @@ using System.Text.Json;
 
 namespace DapperMany.Trace.Sinks;
 
+/// <summary>
+/// Records query executions and rewrites an HTML observability dashboard.
+/// </summary>
 public sealed class HtmlDashboardQueryMonitorSink : IQueryMonitorSink
 {
     private readonly object _sync = new();
     private readonly string _filePath;
     private readonly List<QueryExecution> _executions = new();
 
+    /// <summary>
+    /// Initializes an HTML dashboard sink.
+    /// </summary>
+    /// <param name="filePath">The destination HTML file path.</param>
+    /// <exception cref="ArgumentException">The file path is null or blank.</exception>
     public HtmlDashboardQueryMonitorSink(string filePath)
     {
         if (string.IsNullOrWhiteSpace(filePath))
@@ -19,6 +27,7 @@ public sealed class HtmlDashboardQueryMonitorSink : IQueryMonitorSink
         _filePath = filePath;
     }
 
+    /// <inheritdoc/>
     public void Record(QueryExecution execution)
     {
         lock (_sync)
@@ -28,6 +37,7 @@ public sealed class HtmlDashboardQueryMonitorSink : IQueryMonitorSink
         }
     }
 
+    /// <summary>Serializes captured executions and writes the dashboard HTML.</summary>
     private void WriteDashboard()
     {
         var dataJson = JsonSerializer.Serialize(_executions);

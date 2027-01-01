@@ -5,17 +5,21 @@ using Microsoft.Data.Sqlite;
 
 namespace DapperMany.Trace.Sample.Database.Providers;
 
+/// <summary>Provides SQLite setup and sample-query behavior.</summary>
 public sealed class SqliteDatabaseProvider : IDatabaseProvider
 {
     private readonly string _connectionString;
 
+    /// <summary>Initializes the SQLite provider.</summary>
+    /// <param name="connectionStrings">The configured connection strings.</param>
     public SqliteDatabaseProvider(ConnectionStringsOptions connectionStrings)
     {
         _connectionString = connectionStrings.Sqlite;
     }
 
+    /// <inheritdoc/>
     public DatabaseProviderKind Kind => DatabaseProviderKind.Sqlite;
-
+    /// <inheritdoc/>
     public string SlowQuerySql => """
         WITH RECURSIVE cnt(x) AS (
             SELECT 1
@@ -25,11 +29,13 @@ public sealed class SqliteDatabaseProvider : IDatabaseProvider
         SELECT sum(x) FROM cnt
         """;
 
+    /// <inheritdoc/>
     public DbConnection CreateConnection()
     {
         return new SqliteConnection(_connectionString);
     }
 
+    /// <inheritdoc/>
     public async Task InitializeAsync(
         DbConnection connection,
         CancellationToken cancellationToken)

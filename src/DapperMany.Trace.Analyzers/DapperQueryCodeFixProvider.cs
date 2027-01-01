@@ -12,16 +12,22 @@ using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace DapperMany.Trace.Analyzers;
 
+/// <summary>
+/// Provides code fixes that wrap Dapper invocations with QueryMonitor tracking calls.
+/// </summary>
 [ExportCodeFixProvider(LanguageNames.CSharp, Name = nameof(DapperQueryCodeFixProvider))]
 [Shared]
 public sealed class DapperQueryCodeFixProvider : CodeFixProvider
 {
+    /// <inheritdoc/>
     public override ImmutableArray<string> FixableDiagnosticIds =>
         ImmutableArray.Create(CG001.Descriptor.Id);
 
+    /// <inheritdoc/>
     public override FixAllProvider GetFixAllProvider() =>
         WellKnownFixAllProviders.BatchFixer;
 
+    /// <inheritdoc/>
     public override async Task RegisterCodeFixesAsync(CodeFixContext context)
     {
         var root = await context.Document.GetSyntaxRootAsync(context.CancellationToken).ConfigureAwait(false);
@@ -46,6 +52,11 @@ public sealed class DapperQueryCodeFixProvider : CodeFixProvider
             diagnostic);
     }
 
+    /// <summary>Creates a document in which the selected Dapper invocation is instrumented.</summary>
+    /// <param name="document">The source document to update.</param>
+    /// <param name="invocation">The invocation to replace.</param>
+    /// <param name="cancellationToken">A cancellation token for the operation.</param>
+    /// <returns>The updated document, or the original document when no safe replacement is available.</returns>
     private static async Task<Document> ApplyFixAsync(
         Document document,
         InvocationExpressionSyntax invocation,
@@ -69,6 +80,13 @@ public sealed class DapperQueryCodeFixProvider : CodeFixProvider
         return document.WithSyntaxRoot(newRoot);
     }
 
+    /// <summary>
+    /// Creates a QueryMonitor replacement expression for a Dapper invocation.
+    /// </summary>
+    /// <param name="invocation">The Dapper invocation to replace.</param>
+    /// <param name="semanticModel">The semantic model for the source document.</param>
+    /// <param name="replacement">The replacement expression when creation succeeds.</param>
+    /// <returns><see langword="true"/> when a replacement can be created safely; otherwise <see langword="false"/>.</returns>
     public static bool TryCreateReplacement(
         InvocationExpressionSyntax invocation,
         SemanticModel semanticModel,
@@ -131,6 +149,12 @@ public sealed class DapperQueryCodeFixProvider : CodeFixProvider
         return true;
     }
 
+    /// <summary>Finds a named invocation argument or falls back to a positional argument.</summary>
+    /// <param name="arguments">The argument list to search.</param>
+    /// <param name="primaryName">The preferred argument name.</param>
+    /// <param name="secondaryName">An optional secondary argument name.</param>
+    /// <param name="fallbackIndex">The positional argument index to use as fallback.</param>
+    /// <returns>The matching argument expression, or <see langword="null"/>.</returns>
     private static ExpressionSyntax? FindArgument(
         SeparatedSyntaxList<ArgumentSyntax> arguments,
         string primaryName,
@@ -153,6 +177,9 @@ public sealed class DapperQueryCodeFixProvider : CodeFixProvider
             : null;
     }
 
+    /// <summary>Determines whether an SQL expression is safe to reuse without rewriting.</summary>
+    /// <param name="expression">The SQL expression to inspect.</param>
+    /// <returns><see langword="true"/> for supported literal or member expressions; otherwise <see langword="false"/>.</returns>
     private static bool IsSafeSqlExpression(ExpressionSyntax expression)
     {
         return expression is LiteralExpressionSyntax ||

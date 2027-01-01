@@ -8,6 +8,9 @@ using Microsoft.CodeAnalysis.Diagnostics;
 
 namespace DapperMany.Trace.Analyzers;
 
+/// <summary>
+/// Reports Dapper invocations that are not wrapped with the DataTrace query monitor.
+/// </summary>
 [DiagnosticAnalyzer(LanguageNames.CSharp)]
 public sealed class DapperQueryAnalyzer : DiagnosticAnalyzer
 {
@@ -21,9 +24,11 @@ public sealed class DapperQueryAnalyzer : DiagnosticAnalyzer
             "Execute", "ExecuteAsync",
             "ExecuteScalar", "ExecuteScalarAsync");
 
+    /// <inheritdoc/>
     public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics =>
         ImmutableArray.Create(CG001.Descriptor);
 
+    /// <inheritdoc/>
     public override void Initialize(AnalysisContext context)
     {
         context.ConfigureGeneratedCodeAnalysis(GeneratedCodeAnalysisFlags.Analyze | GeneratedCodeAnalysisFlags.ReportDiagnostics);
@@ -31,6 +36,8 @@ public sealed class DapperQueryAnalyzer : DiagnosticAnalyzer
         context.RegisterSyntaxNodeAction(AnalyzeInvocation, SyntaxKind.InvocationExpression);
     }
 
+    /// <summary>Analyzes an invocation and reports it when it is an uninstrumented Dapper query.</summary>
+    /// <param name="context">The Roslyn syntax-node analysis context.</param>
     private static void AnalyzeInvocation(SyntaxNodeAnalysisContext context)
     {
         var invocation = (InvocationExpressionSyntax)context.Node;
@@ -63,6 +70,9 @@ public sealed class DapperQueryAnalyzer : DiagnosticAnalyzer
             invocation.GetLocation()));
     }
 
+    /// <summary>Determines whether an invocation is already inside a QueryMonitor tracking call.</summary>
+    /// <param name="invocation">The invocation to inspect.</param>
+    /// <returns><see langword="true"/> when the invocation is already instrumented; otherwise <see langword="false"/>.</returns>
     private static bool IsInsideQueryMonitor(InvocationExpressionSyntax invocation)
     {
         foreach (var ancestor in invocation.Ancestors())

@@ -9,15 +9,21 @@ using Microsoft.Extensions.Configuration;
 
 namespace DapperMany.Trace.Sample;
 
+/// <summary>Composes and runs the DataTrace sample application.</summary>
 public sealed class SampleCompositionRoot
 {
     private readonly IConfiguration _configuration;
 
+    /// <summary>Initializes the sample composition root.</summary>
+    /// <param name="configuration">The application configuration.</param>
     public SampleCompositionRoot(IConfiguration configuration)
     {
         _configuration = configuration;
     }
 
+    /// <summary>Configures providers and executes the sample scenario.</summary>
+    /// <param name="cancellationToken">A cancellation token for the application run.</param>
+    /// <returns>A task that completes after the sample scenario finishes.</returns>
     public async Task RunAsync(CancellationToken cancellationToken)
     {
         var dataTrace = new DataTraceOptions();

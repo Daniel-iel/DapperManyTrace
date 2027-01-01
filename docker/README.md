@@ -31,13 +31,18 @@ All databases initialize the `Customers` table with `Id` and `Name` columns and 
 
 ## Report locations
 
-Each execution creates a timestamped folder under the sample project:
+Each sample run creates a timestamped folder under the sample project:
 
 ```text
 samples/DataTrace/Reports/Executions_YYYY_MM_DD_HHMMSS/
 ```
 
 The configured JSON, CSV, Excel, and HTML dashboard files are written inside that folder.
+
+The sample always enables the console sink. It also creates the configured file
+or dashboard sink according to `DataTrace.Output` and `DataTrace.Dashboard` in
+`samples/appsettings.json`. These settings are read explicitly by
+`SampleCompositionRoot`; they do not activate a sink by themselves.
 
 ## Run the sample
 

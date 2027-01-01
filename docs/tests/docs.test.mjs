@@ -13,6 +13,11 @@ test("localized docs expose installation and configuration content", async () =>
   const docs = await readFile("src/lib/docs.ts", "utf8");
 
   assert.match(docs, /dotnet add package DapperMany\.Trace/);
+  assert.doesNotMatch(docs, /dotnet add package DMany\.Trace/);
+  assert.match(docs, /DataTraceDbConnection/);
+  assert.match(docs, /configuration\.GetSection\("DataTrace"\)\.Bind\(dataTrace\)/);
+  assert.match(docs, /does not|no .*automaticamente|no .*automaticamente|no .*automaticamente/i);
+  assert.match(docs, /does not instrument|no instrumenta|does not instrument|no intercepta/i);
   assert.match(docs, /Enable/);
   assert.match(docs, /CaptureSql/);
   assert.match(docs, /CaptureParameters/);

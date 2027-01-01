@@ -936,3 +936,8 @@ Também manteria o Runtime independente do Roslyn, permitindo utilizá-lo em qua
 Primeira entrega que eu desenvolveria: um pacote funcional com QueryMonitor.Track, TrackAsync, QueryExecution e ConsoleQueryMonitorSink, acompanhado de testes usando SQLite e Dapper. Depois adicionaria a automação Roslyn.
 
 Assim teremos uma base real de medição antes de investir na transformação automática do código.
+# Historical design conversation
+
+> This file records design discussion and may contain proposed behavior that
+> differs from the implementation. Use `spec.md`, the source code and the
+> documentation site as the reference for current behavior.

@@ -78,7 +78,7 @@ export default async function DocsPage({
     new { Id = id });`} />
           <div className={styles.heroStats}>
             <div><strong>4</strong><span>{pt ? "bancos suportados" : es ? "bases soportadas" : "supported databases"}</span></div>
-            <div><strong>0</strong><span>{pt ? "instrumentação manual" : es ? "instrumentación manual" : "manual instrumentation"}</span></div>
+            <div><strong>2</strong><span>{pt ? "formas de captura" : es ? "formas de captura" : "capture modes"}</span></div>
             <div><strong>1</strong><span>{pt ? "chamada para capturar" : es ? "llamada para capturar" : "call to capture"}</span></div>
           </div>
         </div>

@@ -1,6 +1,8 @@
 # DapperMany.Trace documentation
 
-The DapperMany.Trace documentation site is a static Next.js application.
+The DapperMany.Trace documentation site is a localized Next.js application.
+It covers runtime setup, both capture modes, configuration, supported databases,
+the dashboard, built-in sinks and the public API in Portuguese, English and Spanish.
 
 ## Development
 
@@ -11,6 +13,9 @@ npm run dev
 
 Open `http://localhost:3000`.
 
+Documentation content is maintained in
+`src/lib/docs.ts`. Routes are generated for `pt-BR`, `en` and `es`.
+
 ## Validation
 
 ```bash
@@ -20,6 +25,9 @@ npm run build
 ```
 
 The production build is exported to `out/`.
+
+The tests assert that the package name, configuration fields, capture modes,
+provider examples and localized routes remain present.
 
 ## GitHub Pages
 

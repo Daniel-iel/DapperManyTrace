@@ -2,6 +2,11 @@
 
 ## 1. Resumo
 
+> Status da implementacao: este documento combina requisitos originais e
+> comportamento implementado. As ferramentas Roslyn sao auxiliares de
+> instrumentacao; o Source Generator nao reescreve chamadas nem configura o
+> runtime. A captura real ocorre por `QueryMonitor` ou `DataTraceDbConnection`.
+
 Esta especificacao define o modulo de monitoramento de queries Dapper do DapperMany.Trace.
 O objetivo e medir automaticamente operacoes de banco executadas por repositorios C#, sem exigir instrumentacao manual em cada chamada.
 
@@ -46,7 +51,7 @@ O modulo deve permitir responder:
 1. SQl SERVER
 2. Postgress
 3. MYSQL
-4. .net 6,7,8,9,10 e 11.
+4. .NET 6, 7, 8, 9 e 10. Os novos runtimes devem ser validados antes de ampliar o suporte da biblioteca runtime.
 
 ## 2. Objetivos
 

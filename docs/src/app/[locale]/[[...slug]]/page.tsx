@@ -89,15 +89,26 @@ export default async function DocsPage({
   const page = getDocPage(locale, route);
 
   return (
-    <DocsShell locale={locale} slug={route}>
+    <DocsShell
+      locale={locale}
+      slug={route}
+      tocItems={page.sections.map((section) => section.title)}
+    >
       <article>
         <header className={styles.articleHeader}>
           <span className={styles.eyebrow}>{page.eyebrow}</span>
           <h1>{page.title}</h1>
           <p>{page.description}</p>
         </header>
-        {page.sections.map((section) => (
-          <section className={styles.section} key={section.title}>
+        {page.sections.map((section) => {
+          const id = section.title
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-|-$/g, "");
+          return (
+          <section className={styles.section} id={id} key={section.title}>
             <h2>{section.title}</h2>
             {section.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
@@ -106,7 +117,8 @@ export default async function DocsPage({
               <CodeBlock code={section.code} />
             ) : null}
           </section>
-        ))}
+          );
+        })}
       </article>
     </DocsShell>
   );

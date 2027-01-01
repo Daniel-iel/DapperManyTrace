@@ -13,4 +13,6 @@ Console.CancelKeyPress += (_, eventArgs) =>
     cancellation.Cancel();
 };
 
-await new SampleCompositionRoot(configuration).RunAsync(cancellation.Token);
+await new SampleCompositionRoot(configuration)
+    .RunAsync(cancellation.Token)
+    .ConfigureAwait(false);

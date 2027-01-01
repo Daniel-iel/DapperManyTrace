@@ -1,11 +1,9 @@
-using DapperMany.Trace;
 using DapperMany.Trace.Sample.Configuration;
 using DapperMany.Trace.Sample.Database;
 using DapperMany.Trace.Sample.Database.Providers;
-using DapperMany.Trace.Sample.Models;
 using DapperMany.Trace.Sample.Output;
-using DapperMany.Trace.Sample.Repositories;
 using DapperMany.Trace.Sample.Reports;
+using DapperMany.Trace.Sample.Repositories;
 using DapperMany.Trace.Sample.Scenarios;
 using Microsoft.Extensions.Configuration;
 
@@ -44,15 +42,22 @@ public sealed class SampleCompositionRoot
         var provider = providerFactory.Resolve(providerName);
 
         await using var connection = new DataTraceDbConnection(provider.CreateConnection());
-        await connection.OpenAsync(cancellationToken);
-        await provider.InitializeAsync(connection, cancellationToken);
+        await connection
+            .OpenAsync(cancellationToken)
+            .ConfigureAwait(false);
+
+        await provider
+            .InitializeAsync(connection, cancellationToken)
+            .ConfigureAwait(false);
 
         Console.WriteLine($"Provider: {providerName.Trim().ToLowerInvariant()}");
         Console.WriteLine($"Reports: {reportDirectory.Path}");
 
         var repository = new CustomerRepository(connection);
         var scenario = new DataTraceSampleScenario(repository);
-        await scenario.RunAsync(provider.SlowQuerySql, cancellationToken);
+        await scenario
+            .RunAsync(provider.SlowQuerySql, cancellationToken)
+            .ConfigureAwait(false);
 
         Console.WriteLine("DataTrace sample completed.");
     }

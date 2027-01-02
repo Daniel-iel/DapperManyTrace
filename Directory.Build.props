@@ -1,0 +1,14 @@
+<Project>
+  <PropertyGroup>
+    <Authors>Daniel Oliveira</Authors>
+    <Description>Observability library for Dapper and DbConnection query executions</Description>
+    <PackageProjectUrl>https://daniel-iel.github.io/DapperManyTrace/</PackageProjectUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/Daniel-iel/DapperManyTrace</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>dotnet;dapper;observability;sql;tracing;monitoring</PackageTags>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+</Project>

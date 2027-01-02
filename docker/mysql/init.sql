@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS Customers
+(
+    Id INT NOT NULL PRIMARY KEY,
+    Name VARCHAR(200) NOT NULL
+) ENGINE=InnoDB;
+
+SET GLOBAL cte_max_recursion_depth = 10000000;
+
+INSERT INTO Customers (Id, Name)
+VALUES (1, 'Ada')
+ON DUPLICATE KEY UPDATE Name = VALUES(Name);
